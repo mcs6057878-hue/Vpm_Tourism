@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explore Villupuram | Discover the Hidden Beauty of Tamil Nadu</title>
+<meta name="description" content="Heritage, temples, nature and travel information for Villupuram district, Tamil Nadu.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Mukta+Malar:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+<style>
+/* Theme: granite, forest and turmeric */
+:root{--forest:#1f4d36;--gold:#e8b23a;--cream:#fbf7ea;--brown:#7a4e2d;--dark:#202522}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Mukta Malar',sans-serif;background:var(--cream);color:var(--dark);line-height:1.7;overflow-x:hidden}
+h1,h2,h3,.brand{font-family:Fraunces,'Mukta Malar',serif;line-height:1.2}
+h2{font-size:clamp(1.8rem,4vw,2.7rem);color:var(--forest);margin-bottom:1rem}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1120px,92%);margin:auto}
+section{padding:5rem 0}
+#loader{position:fixed;inset:0;z-index:99;background:var(--forest);color:var(--gold);display:grid;place-items:center;font-size:1.6rem;transition:opacity .5s,visibility .5s}
+#loader.done{opacity:0;visibility:hidden}
+header{position:fixed;top:0;left:0;right:0;z-index:20;color:#fff;transition:.3s}
+header.solid,header.open{background:rgba(31,77,54,.94);backdrop-filter:blur(10px)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0;gap:1rem}
+.brand{font-size:1.25rem;font-weight:700}
+#menu{display:flex;gap:1.1rem;list-style:none;align-items:center}
+#menu a:hover{color:var(--gold)}
+button{font:inherit;cursor:pointer}
+#lang,#burger{background:none;color:inherit;border:1px solid currentColor;border-radius:8px;padding:.2rem .7rem}
+#burger{display:none}
+.hero{min-height:100svh;display:grid;align-items:center;position:relative;overflow:hidden;color:#fff;padding:7rem 0 5rem}
+/* The gradient shows until you add the photo */
+.hero-bg{position:absolute;inset:-4%;background:linear-gradient(#10231ab3,#10231a99),url(assets/images/gingee-fort.jpg) center/cover,linear-gradient(160deg,#1f4d36,#7a4e2d);animation:zoom 18s ease-in-out infinite alternate}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(2.5rem,9vw,6.5rem);animation:reveal 1.2s ease both}
+.hero .sub{font-size:clamp(1.2rem,3vw,1.8rem);color:var(--gold);animation:reveal 1.2s .3s ease both}
+.hero p{max-width:36rem;margin:1rem 0 1.8rem}
+.btn{display:inline-block;padding:.75rem 1.5rem;border-radius:40px;border:2px solid var(--gold);margin:0 .6rem .6rem 0;font-weight:700;transition:.25s}
+.btn.fill{background:var(--gold);color:var(--dark)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px #0004}
+.scroll{position:absolute;bottom:2.5rem;left:50%;width:22px;height:36px;border:2px solid #fff;border-radius:20px}
+.scroll::after{content:"";position:absolute;left:7px;top:6px;width:4px;height:8px;background:var(--gold);border-radius:4px;animation:drop 1.6s infinite}
+.float{position:absolute;right:10%;top:22%;font-size:3rem;animation:float 5s ease-in-out infinite}
+/* Rampart edge, inspired by Gingee Fort walls */
+.rampart{height:22px;margin-top:-22px;position:relative;background:repeating-linear-gradient(90deg,var(--cream) 0 34px,transparent 34px 56px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin-top:2.5rem;border-top:2px solid var(--gold);padding-top:1.5rem;text-align:center}
+.stats b{display:block;font:700 3rem Fraunces,serif;color:var(--brown)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.card{background:#fff;border-radius:18px;overflow:hidden;border:1px solid #7a4e2d33;transition:.3s}
+.card:hover{transform:translateY(-6px)}
+.photo{height:210px;overflow:hidden;background:linear-gradient(140deg,var(--forest),var(--brown))}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.08)}
+.card div:last-child{padding:1.2rem}
+.cta{background:var(--forest);color:#fff;text-align:center}
+.cta h2{color:var(--gold)}
+footer{background:var(--dark);color:#ddd;padding:2rem 0;text-align:center}
+@keyframes zoom{to{transform:scale(1.07)}}
+@keyframes reveal{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0)}}
+@keyframes drop{to{transform:translateY(14px);opacity:0}}
+@keyframes float{50%{transform:translateY(-18px)}}
+@media(max-width:900px){
+ #burger{display:block}
+ #menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:1rem;background:var(--forest)}
+ header.open #menu{display:flex}
+ .float{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+input:not([type=checkbox]),select{width:100%;padding:.6rem;border:1px solid #7a4e2d77;border-radius:8px;font:inherit;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}.chip{margin:.3rem;padding:.3rem .9rem;border-radius:20px;border:1px solid var(--forest);background:none}
+[hidden]{display:none!important}pre{white-space:pre-wrap;font:inherit;margin:1rem 0}dialog{margin:auto;padding:1.5rem;border:0;border-radius:16px;width:min(500px,92%)}.tick{animation:reveal 1s}
+@media print{body *{visibility:hidden}#done,#done *{visibility:visible}#done{position:absolute;top:0;left:0}#done button{display:none}}</style>
+</head>
+<body>
+<div id="loader">Explore Villupuram</div>
+<header><nav class="wrap"><a class="brand" href="#top">Explore Villupuram</a><ul id="menu"><li><a href="#top" data-ta="முகப்பு">Home</a></li><li><a href="#destinations" data-ta="சுற்றுலாத் தலங்கள்">Destinations</a></li><li><a href="#register" data-ta="பதிவு செய்க">Register your visit</a></li></ul>
+<div><button id="lang" type="button">தமிழ்</button> <button id="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button></div></nav></header>
+<main id="top">
+<div class="hero"><div class="hero-bg"></div><span class="float" aria-hidden="true">🛕</span>
+<div class="wrap"><h1 data-i18n="title">EXPLORE VILLUPURAM</h1><p class="sub" data-i18n="sub">Discover the Hidden Beauty of Tamil Nadu</p>
+<p data-i18n="lead">Experience the timeless heritage, breathtaking landscapes, spiritual destinations and rich culture of Villupuram.</p>
+<a class="btn fill" href="#destinations" data-i18n="explore">Explore Destinations</a><a class="btn" href="#register" data-i18n="register">Register Your Visit</a></div>
+<a class="scroll" href="#intro" aria-label="Scroll down"></a></div>
+<div class="rampart"></div>
+<section id="intro"><div class="wrap"><h2 data-i18n="introH">A land of forts and temples</h2>
+<p data-i18n="intro">Villupuram, in northern Tamil Nadu, is a major rail and road junction. The district is home to Gingee Fort, old temples and a fossil wood park.</p>
+<div class="stats"><div><b data-count="6">6</b><span data-i18n="s1">Destinations featured here</span></div><div><b data-count="1">1</b><span data-i18n="s2">Historical sites</span></div><div><b data-count="3">3</b><span data-i18n="s3">Temples</span></div></div>
+<p><small data-i18n="note">Counts cover only the places featured on this website.</small></p></div></section>
+<section id="destinations"><div class="wrap"><h2 data-ta="சுற்றுலாத் தலங்கள்">Destinations</h2><input id="q" type="search" placeholder="Search / தேடுக" aria-label="Search"><p><button type="button" class="chip" data-f="All" data-ta="அனைத்தும்">All</button><button type="button" class="chip" data-f="Historical" data-ta="வரலாறு">Historical</button><button type="button" class="chip" data-f="Temples" data-ta="கோயில்கள்">Temples</button><button type="button" class="chip" data-f="Spiritual" data-ta="ஆன்மீகம்">Spiritual</button><button type="button" class="chip" data-f="Nature" data-ta="இயற்கை">Nature</button><button type="button" class="chip" data-f="Cultural" data-ta="பண்பாடு">Cultural</button></p><div class="cards"><article class="card" data-c="Historical" data-s="Gingee Fort செஞ்சிக் கோட்டை Gingee"><div class="photo"><img src="assets/images/gingee.jpg" alt="Gingee Fort" loading="lazy" onerror="this.remove()"></div><div><h3 data-ta="செஞ்சிக் கோட்டை">Gingee Fort</h3><small>Gingee | Historical</small><p>Hill fortress held by Vijayanagara Nayaks, Marathas and Mughals among others. On the UNESCO list since 2025.</p><details><summary data-ta="மேலும் அறிக">Explore more</summary><p>Climb Rajagiri, see Kalyana Mahal and the granaries. Best November to February.</p><a href="https://www.google.com/maps/search/?api=1&query=Gingee+Fort+Gingee" target="_blank" rel="noopener"><u data-ta="வரைபடம்">Open map</u></a></details></div></article><article class="card" data-c="Temples" data-s="Mailam Murugan Temple மயிலம் முருகன் கோயில் Mailam, near Tindivanam"><div class="photo"><img src="assets/images/mailam.jpg" alt="Mailam Murugan Temple" loading="lazy" onerror="this.remove()"></div><div><h3 data-ta="மயிலம் முருகன் கோயில்">Mailam Murugan Temple</h3><small>Mailam, near Tindivanam | Temples</small><p>Hill temple dedicated to Lord Murugan.</p><details><summary data-ta="மேலும் அறிக">Explore more</summary><p>Darshan and hill views. Panguni Uthiram is a major festival.</p><a href="https://www.google.com/maps/search/?api=1&query=Mailam+Murugan+Temple+Mailam,+near+Tindivanam" target="_blank" rel="noopener"><u data-ta="வரைபடம்">Open map</u></a></details></div></article><article class="card" data-c="Spiritual" data-s="Melmalayanur Angala Parameswari Temple மேல்மலையனூர் அங்காளம்மன் கோயில் Melmalayanur"><div class="photo"><img src="assets/images/melmalayanur.jpg" alt="Melmalayanur Angala Parameswari Temple" loading="lazy" onerror="this.remove()"></div><div><h3 data-ta="மேல்மலையனூர் அங்காளம்மன் கோயில்">Melmalayanur Angala Parameswari Temple</h3><small>Melmalayanur | Spiritual</small><p>Major shrine of the goddess Angala Parameswari.</p><details><summary data-ta="மேலும் அறிக">Explore more</summary><p>Amavasai swing festival. Expect large crowds.</p><a href="https://www.google.com/maps/search/?api=1&query=Melmalayanur+Angala+Parameswari+Temple+Melmalayanur" target="_blank" rel="noopener"><u data-ta="வரைபடம்">Open map</u></a></details></div></article><article class="card" data-c="Nature" data-s="Thiruvakkarai Fossil Wood Park திருவக்கரை கல்மரப் பூங்கா Thiruvakkarai, Vanur taluk"><div class="photo"><img src="assets/images/thiruvakkarai.jpg" alt="Thiruvakkarai Fossil Wood Park" loading="lazy" onerror="this.remove()"></div><div><h3 data-ta="திருவக்கரை கல்மரப் பூங்கா">Thiruvakkarai Fossil Wood Park</h3><small>Thiruvakkarai, Vanur taluk | Nature</small><p>Protected site of petrified tree trunks millions of years old.</p><details><summary data-ta="மேலும் அறிக">Explore more</summary><p>See the fossil logs and nearby Vakrakali temple. Best in cooler months.</p><a href="https://www.google.com/maps/search/?api=1&query=Thiruvakkarai+Fossil+Wood+Park+Thiruvakkarai,+Vanur+taluk" target="_blank" rel="noopener"><u data-ta="வரைபடம்">Open map</u></a></details></div></article><article class="card" data-c="Cultural" data-s="Auroville ஆரோவில் Vanur taluk, near Puducherry"><div class="photo"><img src="assets/images/auroville.jpg" alt="Auroville" loading="lazy" onerror="this.remove()"></div><div><h3 data-ta="ஆரோவில்">Auroville</h3><small>Vanur taluk, near Puducherry | Cultural</small><p>International township founded in 1968.</p><details><summary data-ta="மேலும் அறிக">Explore more</summary><p>Matrimandir viewing (check visitor rules first), craft shops and cafés.</p><a href="https://www.google.com/maps/search/?api=1&query=Auroville+Vanur+taluk,+near+Puducherry" target="_blank" rel="noopener"><u data-ta="வரைபடம்">Open map</u></a></details></div></article><article class="card" data-c="Temples" data-s="Thiruvamathur Abirameswarar Temple திருவாமாத்தூர் அபிராமேஸ்வரர் கோயில் Thiruvamathur, near Villupuram"><div class="photo"><img src="assets/images/thiruvamathur.jpg" alt="Thiruvamathur Abirameswarar Temple" loading="lazy" onerror="this.remove()"></div><div><h3 data-ta="திருவாமாத்தூர் அபிராமேஸ்வரர் கோயில்">Thiruvamathur Abirameswarar Temple</h3><small>Thiruvamathur, near Villupuram | Temples</small><p>Ancient Shiva temple praised in Tevaram hymns.</p><details><summary data-ta="மேலும் அறிக">Explore more</summary><p>Stone architecture and quiet worship.</p><a href="https://www.google.com/maps/search/?api=1&query=Thiruvamathur+Abirameswarar+Temple+Thiruvamathur,+near+Villupuram" target="_blank" rel="noopener"><u data-ta="வரைபடம்">Open map</u></a></details></div></article><article class="card" data-c="Cultural" data-s="Puducherry (outside the district) புதுச்சேரி (மாவட்டத்திற்கு வெளியே) Union Territory of Puducherry"><div class="photo"><img src="assets/images/puducherry.jpg" alt="Puducherry (outside the district)" loading="lazy" onerror="this.remove()"></div><div><h3 data-ta="புதுச்சேரி (மாவட்டத்திற்கு வெளியே)">Puducherry (outside the district)</h3><small>Union Territory of Puducherry | Cultural</small><p>Nearby attraction, not part of Villupuram district.</p><details><summary data-ta="மேலும் அறிக">Explore more</summary><p>Seafront promenade and French Quarter.</p><a href="https://www.google.com/maps/search/?api=1&query=Puducherry+(outside+the+district)+Union+Territory+of+Puducherry" target="_blank" rel="noopener"><u data-ta="வரைபடம்">Open map</u></a></details></div></article></div><p id="none" hidden>No matching destination.</p></div></section>
+<section id="register"><div class="wrap"><h2 data-ta="உங்கள் வருகையைப் பதிவு செய்க">Register your visit</h2>
+<form id="form"><div class="grid"><label><span data-ta="முழுப் பெயர்">Full name</span><input name="name" type="text" required></label><label><span data-ta="வயது">Age</span><input name="age" type="number" required min="1" max="120"></label><label><span data-ta="பாலினம்">Gender</span><select name="gender" required><option value="">-</option><option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option></select></label><label><span data-ta="கைபேசி எண்">Mobile number</span><input name="mobile" type="tel" required></label><label><span data-ta="மின்னஞ்சல்">Email</span><input name="email" type="email" required></label><label><span data-ta="மாநிலம்">State</span><input name="state" type="text" required></label><label><span data-ta="மாவட்டம்">District</span><input name="district" type="text" required></label><label><span data-ta="நாடு">Country</span><input name="country" type="text" required value="India"></label><label><span data-ta="பார்வையாளர் எண்ணிக்கை">Number of visitors</span><input name="visitors" type="number" required min="1" max="100"></label><label><span data-ta="செல்லும் இடம்">Destination</span><select name="destination" required><option value="">-</option><option>Gingee Fort</option><option>Mailam Murugan Temple</option><option>Melmalayanur Angala Parameswari Temple</option><option>Thiruvakkarai Fossil Wood Park</option><option>Auroville</option><option>Thiruvamathur Abirameswarar Temple</option></select></label><label><span data-ta="வருகைத் தேதி">Visit date</span><input name="date" type="date" required></label><label><span data-ta="தங்குமிடம் தேவையா">Accommodation required</span><select name="stay" required><option value="">-</option><option>Yes</option><option>No</option></select></label><label><span data-ta="வருகையின் நோக்கம்">Purpose of visit</span><select name="purpose" required><option value="">-</option><option>Sightseeing</option><option>Pilgrimage</option><option>Study</option><option>Business</option><option>Other</option></select></label><label><span data-ta="பயண வகை">Travel type</span><select name="type" required><option value="">-</option><option>Individual</option><option>Family</option><option>Friends</option><option>Group</option></select></label><label><span data-ta="சிறப்புத் தேவைகள் (விருப்பம்)">Special requirements (optional)</span><input name="special" type="text" maxlength="300"></label></div><p><label><input type="checkbox" required> <span data-ta="என் விவரங்களைச் சேமிக்க ஒப்புக்கொள்கிறேன்">I agree that my details may be stored to manage this visit.</span></label></p><button class="btn fill" data-ta="சரிபார்">Review details</button><p id="msg" role="alert"></p></form>
+<div id="done" hidden><h3 class="tick">✅ Registration successful</h3><pre id="slip"></pre><button class="btn fill" id="pdf" type="button">Download PDF</button><button class="btn" onclick="print()" type="button">Print</button><button class="btn" id="again" type="button">Register another tourist</button></div>
+<dialog id="confirm"><h3>Confirm your details</h3><pre id="review"></pre><button class="btn fill" id="send" type="button">Submit</button><button class="btn" type="button" onclick="this.closest('dialog').close()">Edit</button></dialog></div></section><section class="cta" hidden><div class="wrap"><h2 data-i18n="ctaH">Planning a trip?</h2><p data-i18n="cta">Register your visit and get a confirmation slip.</p><a class="btn fill" href="#register" data-i18n="register">Register Your Visit</a></div></section>
+</main>
+<footer><div class="wrap">Explore Villupuram</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// Shared by every page: loader, navigation, counters, language
+const TA = {
+ home:'முகப்பு',dest:'சுற்றுலாத் தலங்கள்',about:'விழுப்புரம் பற்றி',gallery:'படத்தொகுப்பு',guide:'பயண வழிகாட்டி',contact:'தொடர்பு',register:'உங்கள் வருகையைப் பதிவு செய்க',
+ title:'விழுப்புரத்தை ஆராயுங்கள்',sub:'தமிழ்நாட்டின் மறைந்திருக்கும் அழகைக் கண்டறியுங்கள்',
+ lead:'விழுப்புரத்தின் காலத்தால் அழியாத பாரம்பரியம், அழகிய நிலப்பரப்புகள், ஆன்மீகத் தலங்கள் மற்றும் வளமான பண்பாட்டை அனுபவியுங்கள்.',
+ explore:'தலங்களைக் காண்க',introH:'கோட்டைகளும் கோயில்களும் நிறைந்த மண்',
+ intro:'தமிழ்நாட்டின் வட பகுதியில் உள்ள விழுப்புரம் ஒரு முக்கிய ரயில் மற்றும் சாலைச் சந்திப்பு. செஞ்சிக் கோட்டை, பழமையான கோயில்கள், கல்மரப் பூங்கா ஆகியவை இம்மாவட்டத்தின் சிறப்புகள்.',
+ s1:'இத்தளத்தில் உள்ள தலங்கள்',s2:'வரலாற்று இடங்கள்',s3:'கோயில்கள்',note:'எண்ணிக்கைகள் இத்தளத்தில் இடம்பெறும் தலங்களை மட்டுமே குறிக்கின்றன.',
+ feat:'இங்கிருந்து தொடங்குங்கள்',g:'செஞ்சிக் கோட்டை',gd:'மலைக்கோட்டைகள். 2025-ல் யுனெஸ்கோ உலகப் பாரம்பரியப் பட்டியலில் சேர்க்கப்பட்டது.',
+ m:'மேல்மலையனூர் அங்காள பரமேஸ்வரி கோயில்',md:'அமாவாசை ஊஞ்சல் உற்சவத்திற்குப் புகழ்பெற்றது.',
+ f:'திருவக்கரை கல்மரப் பூங்கா',fd:'பல மில்லியன் ஆண்டுகள் பழமையான கல்லாக மாறிய மரங்கள்.',
+ ctaH:'பயணத்தைத் திட்டமிடுகிறீர்களா?',cta:'உங்கள் வருகையைப் பதிவு செய்து உறுதிச்சீட்டைப் பெறுங்கள்.'
+};
+const loader = document.getElementById('loader');
+const hideLoader = () => loader && loader.classList.add('done');
+addEventListener('load', hideLoader);
+setTimeout(hideLoader, 3000); // never stay stuck on slow networks
+
+const header = document.querySelector('header');
+const burger = document.getElementById('burger');
+addEventListener('scroll', () => header.classList.toggle('solid', scrollY > 40));
+burger.addEventListener('click', () => burger.setAttribute('aria-expanded', header.classList.toggle('open')));
+
+// Language: English is read from the HTML, Tamil from the list above
+const items = document.querySelectorAll('[data-i18n],[data-ta]');
+items.forEach(el => el.dataset.en = el.textContent);
+const langBtn = document.getElementById('lang');
+function setLang(lang) {
+  items.forEach(el => el.textContent = lang === 'ta' ? (el.dataset.ta || TA[el.dataset.i18n] || el.dataset.en) : el.dataset.en);
+  document.documentElement.lang = lang;
+  langBtn.textContent = lang === 'ta' ? 'English' : 'தமிழ்';
+  try { localStorage.setItem('lang', lang); } catch (e) {}
+}
+langBtn.addEventListener('click', () => setLang(document.documentElement.lang === 'ta' ? 'en' : 'ta'));
+let saved = 'en';
+try { saved = localStorage.getItem('lang') || 'en'; } catch (e) {}
+setLang(saved);
+
+// Count up when the number scrolls into view
+const watcher = new IntersectionObserver(list => list.forEach(e => {
+  if (!e.isIntersecting) return;
+  watcher.unobserve(e.target);
+  let n = 0; const end = +e.target.dataset.count;
+  const t = setInterval(() => { e.target.textContent = ++n; if (n >= end) clearInterval(t); }, 120);
+}));
+document.querySelectorAll('[data-count]').forEach(el => watcher.observe(el));
+if (window.AOS) AOS.init({ once: true, duration: 700 });
+
+const SCRIPT_URL = ''; // paste your Apps Script /exec URL here
+const $ = id => document.getElementById(id);
+let filter = 'All', data, requestId;
+function show() {
+  let n = 0;
+  document.querySelectorAll('#destinations .card').forEach(c => {
+    c.hidden = !((filter === 'All' || c.dataset.c === filter) && c.dataset.s.toLowerCase().includes($('q').value.trim().toLowerCase()));
+    if (!c.hidden) n++;
+  });
+  $('none').hidden = n > 0;
+}
+$('q').oninput = show;
+document.querySelectorAll('.chip').forEach(b => b.onclick = () => { filter = b.dataset.f; show(); });
+const form = $('form');
+form.date.min = new Date().toLocaleDateString('en-CA'); // today, local time
+const lines = o => Object.entries(o).filter(([k]) => k !== 'requestId').map(([k, v]) => k + ': ' + (v || '-')).join('\n');
+form.onsubmit = e => {
+  e.preventDefault();
+  data = Object.fromEntries(new FormData(form));
+  const blank = ['name','state','district','country'].some(k => !data[k].trim());
+  const mobile = data.country.trim().toLowerCase() === 'india' ? /^[6-9]\d{9}$/ : /^\+?\d{7,15}$/;
+  $('msg').textContent = blank ? 'Fill in name, state, district and country.' : !mobile.test(data.mobile) ? 'Enter a valid mobile number (10 digits for India).' : '';
+  if ($('msg').textContent) return;
+  requestId = requestId || Date.now() + '-' + Math.random().toString(36).slice(2);
+  $('review').textContent = lines(data);
+  $('confirm').showModal();
+};
+form.oninput = () => requestId = null;
+$('send').onclick = async () => {
+  const b = $('send'); b.disabled = true; b.textContent = 'Submitting…';
+  try {
+    if (!SCRIPT_URL) throw Error('Registration is not connected yet. Add the Apps Script URL.');
+    // text/plain avoids a CORS preflight, so the reply stays readable
+    const res = await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ ...data, requestId }) });
+    const out = await res.json();
+    if (!out.ok) throw Error(out.error);
+    $('slip').textContent = 'Registration ID: ' + out.id + '\n' + lines(data);
+    form.hidden = true; $('done').hidden = false;
+  } catch (err) { $('msg').textContent = 'Not confirmed: ' + err.message + ' You can safely try again.'; }
+  $('confirm').close(); b.disabled = false; b.textContent = 'Submit';
+};
+$('pdf').onclick = () => {
+  if (!window.jspdf) return alert('PDF tool did not load. Use Print instead.');
+  const doc = new jspdf.jsPDF();
+  doc.text('Explore Villupuram - Visit Registration', 15, 20);
+  doc.text(doc.splitTextToSize($('slip').textContent, 180), 15, 35);
+  doc.save('villupuram-registration.pdf');
+};
+$('again').onclick = () => { form.reset(); requestId = null; form.hidden = false; $('done').hidden = true; };
+</script>
+</body></html>
